@@ -8,27 +8,43 @@ import { test } from "@playwright/test"
 // })
 
 //test.beforeAll() executed once 
-test.beforeEach(async ({page})=>{
+test.beforeEach(async ({ page }) => {
     await page.goto('https://playground.bondaracademy.com/pages/iot-dashboard')
-    // method click is promise so await is needed
-    await page.getByText("Forms").click()
 })
 
-test('this is a first test', async ({ page }) => {
-    // await page.goto('https://playground.bondaracademy.com/pages/iot-dashboard')
-    // // method click is promise so await is needed
-    // await page.getByText("Forms").click()
+test.describe('suit1', () => {
+    test.beforeEach(async ({ page }) => {
+        await page.getByText("Forms").click()
+    })
 
-    await page.getByText("Form Layouts").click()
+    test('this is a first test', async ({ page }) => {
+        await page.getByText("Form Layouts").click()
+    })
+
+    test('this is another test', async ({ page }) => {
+
+        await page.getByText("Datepicker").click()
+    })
 })
 
-test('this is another test', async ({ page }) => {
-    // await page.goto('https://playground.bondaracademy.com/pages/iot-dashboard')
-    // // method click is promise so await is needed
-    // await page.getByText("Forms").click()
+test.describe('suit 2', () => {
 
-    await page.getByText("Datepicker").click()
+    test.beforeEach(async ({ page }) => {
+        await page.getByText("Extra Components").click()
+    })
+    test('this is a first test', async ({ page }) => {
+        await page.getByText("Calendar").click()
+    })
+
+    test('this is another test', async ({ page }) => {
+
+        await page.getByText("Drag & Drop").click()
+    })
+
+
 })
+
+
 
 // test.afterEach() it is available but not ideal to use 
 // 
